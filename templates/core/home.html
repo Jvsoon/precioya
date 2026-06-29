@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <h1>PrecioYa</h1>
+    <p class="lead">Encuentra los mejores precios en Curanilahue.</p>
+</div>
+<div class="row g-4">
+    {% for producto in destacados %}
+    <div class="col-md-4">
+        <div class="card card-hover">
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text">{{ producto.descripcion|truncatechars:100 }}</p>
+                <p class="fw-bold">$ {{ producto.precio_actual|floatformat:0 }}</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No hay ofertas activas por el momento.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Perfil Comercio</h2>
+                <p><strong>Usuario:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>RUT:</strong> {{ user.rut }}</p>
+                <p><strong>Estado:</strong> {{ user.comercio.aprobado|yesno:'Aprobado,En revisión' }}</p>
+                <p><strong>Activo:</strong> {{ user.comercio.activo|yesno:'Sí,No' }}</p>
+                <p><strong>Nombre comercio:</strong> {{ user.comercio.nombre }}</p>
+                <p><strong>Descripción:</strong> {{ user.comercio.descripcion }}</p>
+                {% if user.comercio.motivo_rechazo %}
+                    <div class="alert alert-danger">Motivo de rechazo: {{ user.comercio.motivo_rechazo }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

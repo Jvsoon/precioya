@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Dashboard Comercio</h2>
+        <p>{{ comercio.nombre }}</p>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h3>{{ estadisticas.total_productos }}</h3>
+            <p>Productos</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h3>{{ estadisticas.total_ofertas }}</h3>
+            <p>Ofertas activas</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h3>{{ estadisticas.total_categorias }}</h3>
+            <p>Categorías</p>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Productos</h4>
+                <ul class="list-group">
+                    {% for producto in productos %}
+                        <li class="list-group-item">{{ producto.nombre }} - ${{ producto.precio }}</li>
+                    {% empty %}
+                        <li class="list-group-item">No hay productos registrados.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Ofertas activas</h4>
+                <ul class="list-group">
+                    {% for oferta in ofertas_activas %}
+                        <li class="list-group-item">{{ oferta.producto.nombre }} - {{ oferta.porcentaje }}% hasta {{ oferta.fin|date:'d/m/Y' }}</li>
+                    {% empty %}
+                        <li class="list-group-item">No hay ofertas activas.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

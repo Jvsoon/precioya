@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+    <h2>Explorar productos</h2>
+    <p>Filtra y compara precios en comercios aprobados.</p>
+</div>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card card-hover h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text">{{ producto.descripcion|truncatechars:100 }}</p>
+                <p class="text-muted">{{ producto.categoria.nombre }}</p>
+                <p class="fw-bold">$ {{ producto.precio_actual|floatformat:0 }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
